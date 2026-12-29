@@ -4,7 +4,7 @@ App Android per impostare tutti i volumi del telefono con un tocco, scegliendo t
 
 ## Installazione
 
-**[Scarica Volumi.apk](https://github.com/Baseolo/Volume/raw/main/Volumi.apk)** (versione 1.3, Android 10 o successivo)
+**[Scarica Volumi.apk](https://github.com/Baseolo/Volume/raw/main/Volumi.apk)** (versione 1.0, Android 10 o successivo)
 
 Apri il file dal telefono e, se richiesto, consenti l'installazione da questa origine.
 

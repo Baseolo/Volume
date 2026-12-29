@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_top">#1E1B4B</color>
+    <color name="page_middle">#1B1433</color>
+    <color name="page_bottom">#2A1026</color>
+    <color name="card">#26243F</color>
+</resources>

@@ -21,13 +21,12 @@
     <string name="changed">– diverso dal profilo</string>
     <string name="level">%1$d su %2$d</string>
     <string name="linked">– segue la suoneria</string>
-    <string name="vibration">Vibrazione</string>
     <string name="vibration_on">Vibrazione: attiva</string>
     <string name="vibration_off">Vibrazione: spenta</string>
     <string name="vibration_phone">Vibrazione: come da impostazioni del telefono</string>
     <string name="wanted_on">, prevista attiva</string>
     <string name="wanted_off">, prevista spenta</string>
-    <string name="vibration_note">Con la suoneria accesa, su questo telefono la vibrazione si regola solo dalle impostazioni audio del telefono (pulsante in fondo).</string>
+    <string name="vibration_note">Vibrazione: con la suoneria accesa la decide il telefono. Puoi cambiarla con «Impostazioni audio del telefono», in fondo.</string>
     <string name="dnd_on">«Non disturbare» è attivo: può bloccare suoni e vibrazione e azzerare alcuni volumi.</string>
     <string name="dnd_needed">Per entrare o uscire dal muto totale (senza vibrazione) o da «Non disturbare» Android richiede un permesso. Consenti l\'accesso a Volumi nella prossima schermata, poi premi di nuovo il profilo.</string>
     <string name="write_needed">Per cambiare la vibrazione insieme alla suoneria Android richiede un permesso. Consenti a Volumi di modificare le impostazioni di sistema, poi premi di nuovo il profilo.</string>

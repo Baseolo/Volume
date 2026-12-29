@@ -2,23 +2,25 @@
 <it.volumi.PullScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/page"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:background="@drawable/page" android:fitsSystemWindows="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="24dp">
+        android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/Title" android:text="@string/app_name" />
         <TextView android:id="@+id/updated" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginBottom="16dp"
             android:gravity="center" android:textSize="14sp" />
         <Button android:id="@+id/normal" style="@style/BigButton"
-            android:text="@string/normal" android:backgroundTint="#0D3C75" />
+            android:text="@string/normal" android:background="@drawable/button_normal"
+            android:drawableTop="@drawable/ic_ring" android:paddingTop="14dp" />
         <Button android:id="@+id/silent" style="@style/BigButton" android:layout_marginTop="16dp"
-            android:text="@string/silent" android:backgroundTint="#263238" />
+            android:text="@string/silent" android:background="@drawable/button_silent"
+            android:drawableTop="@drawable/ic_silent" android:paddingTop="14dp" />
         <TextView android:id="@+id/warning" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="16dp"
             android:gravity="center" android:text="@string/dnd_on" android:textSize="15sp"
             android:visibility="gone" />
-        <LinearLayout android:id="@+id/details" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="24dp"
-            android:orientation="vertical" />
+        <LinearLayout android:id="@+id/details" style="@style/Card"
+            android:layout_marginTop="20dp" />
         <Button android:id="@+id/config" style="?android:attr/borderlessButtonStyle"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:text="@string/config" android:textAllCaps="false"

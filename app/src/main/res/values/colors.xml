@@ -3,4 +3,26 @@
     <color name="match_green">#00E676</color>
     <color name="match_yellow">#FFEB3B</color>
     <color name="match_red">#FF5252</color>
+    <color name="page_top">#C7D2FE</color>
+    <color name="page_middle">#EDE9FE</color>
+    <color name="page_bottom">#FCE7F3</color>
+    <color name="card">#FFFFFF</color>
+
+    <color name="normal_start">#1E3A8A</color>
+    <color name="normal_end">#0369A1</color>
+    <color name="silent_start">#4C1D95</color>
+    <color name="silent_end">#9D174D</color>
+    <color name="save_start">#166534</color>
+    <color name="save_end">#0F766E</color>
+
+    <color name="media">#8B5CF6</color>
+    <color name="call">#22A755</color>
+    <color name="alarm">#F97316</color>
+    <color name="system">#3B82F6</color>
+    <color name="notification">#EC4899</color>
+    <color name="ring">#0EA5A4</color>
+    <color name="vibration">#D99A06</color>
+
+    <color name="switch_on">#16A34A</color>
+    <color name="switch_off">#64748B</color>
 </resources>

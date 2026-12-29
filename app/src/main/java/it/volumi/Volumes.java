@@ -12,19 +12,27 @@ final class Volumes {
 
     /** L'ordine conta: la suoneria va per ultima, perche' puo' trascinare notifiche e sistema. */
     enum Channel {
-        MEDIA(AudioManager.STREAM_MUSIC, R.string.media, 70, 0),
-        CALL(AudioManager.STREAM_VOICE_CALL, R.string.call, 70, 0),
-        ALARM(AudioManager.STREAM_ALARM, R.string.alarm, 10, 50),
-        SYSTEM(AudioManager.STREAM_SYSTEM, R.string.system, 70, 0),
-        NOTIFICATION(AudioManager.STREAM_NOTIFICATION, R.string.notification, 70, 0),
-        RING(AudioManager.STREAM_RING, R.string.ring, 70, 0);
+        MEDIA(AudioManager.STREAM_MUSIC, R.string.media,
+                R.drawable.ic_music, R.color.media, 70, 0),
+        CALL(AudioManager.STREAM_VOICE_CALL, R.string.call,
+                R.drawable.ic_call, R.color.call, 70, 0),
+        ALARM(AudioManager.STREAM_ALARM, R.string.alarm,
+                R.drawable.ic_alarm, R.color.alarm, 10, 50),
+        SYSTEM(AudioManager.STREAM_SYSTEM, R.string.system,
+                R.drawable.ic_system, R.color.system, 70, 0),
+        NOTIFICATION(AudioManager.STREAM_NOTIFICATION, R.string.notification,
+                R.drawable.ic_notification, R.color.notification, 70, 0),
+        RING(AudioManager.STREAM_RING, R.string.ring,
+                R.drawable.ic_ring, R.color.ring, 70, 0);
 
-        final int stream, label;
+        final int stream, label, icon, color;
         private final int normal, silent;
 
-        Channel(int stream, int label, int normal, int silent) {
+        Channel(int stream, int label, int icon, int color, int normal, int silent) {
             this.stream = stream;
             this.label = label;
+            this.icon = icon;
+            this.color = color;
             this.normal = normal;
             this.silent = silent;
         }

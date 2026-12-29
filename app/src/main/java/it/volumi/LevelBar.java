@@ -11,7 +11,7 @@ final class LevelBar extends SeekBar {
     LevelBar(Context c, int max) {
         super(c);
         setMax(max);
-        setPadding(48, 8, 48, 24);
+        setPadding(36, 8, 36, 8);
         setFocusable(false);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO); // il livello lo legge l'etichetta
     }

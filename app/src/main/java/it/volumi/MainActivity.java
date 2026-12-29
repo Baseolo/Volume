@@ -6,7 +6,10 @@ import android.app.AlertDialog;
 import android.app.NotificationManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -30,13 +33,14 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         setContentView(R.layout.main);
         volumes = new Volumes(this);
+        LinearLayout details = findViewById(R.id.details);
         for (Volumes.Channel c : Volumes.Channel.values()) {
-            rows[c.ordinal()] = addRow();
-            LevelBar bar = new LevelBar(this, volumes.max(c));
-            ((LinearLayout) findViewById(R.id.details)).addView(bar);
-            bars[c.ordinal()] = bar;
+            rows[c.ordinal()] = label();
+            bars[c.ordinal()] = new LevelBar(this, volumes.max(c));
+            details.addView(new Row(this, c.icon, c.color, rows[c.ordinal()], bars[c.ordinal()]));
         }
-        vibrationRow = addRow();
+        vibrationRow = label();
+        details.addView(new Row(this, R.drawable.ic_vibration, R.color.vibration, vibrationRow));
         ((PullScrollView) findViewById(R.id.page)).onPull = this::refresh;
         findViewById(R.id.normal).setOnClickListener(v -> apply(Volumes.Profile.NORMAL));
         findViewById(R.id.silent).setOnClickListener(v -> apply(Volumes.Profile.SILENT));
@@ -44,11 +48,9 @@ public class MainActivity extends Activity {
                 v -> startActivityForResult(new Intent(this, ConfigActivity.class), 1));
     }
 
-    private TextView addRow() {
+    private TextView label() {
         TextView row = new TextView(this);
         row.setTextSize(16);
-        row.setPadding(0, 10, 0, 10);
-        ((LinearLayout) findViewById(R.id.details)).addView(row);
         return row;
     }
 
@@ -98,6 +100,14 @@ public class MainActivity extends Activity {
         return getSystemService(NotificationManager.class);
     }
 
+    /** Il raggio del tratto si misura al centro della linea: quello esterno meno mezza cornice. */
+    private static GradientDrawable ring(float width, float outerRadius, int color) {
+        GradientDrawable ring = new GradientDrawable();
+        ring.setStroke(Math.round(width), color);
+        ring.setCornerRadius(outerRadius - width / 2);
+        return ring;
+    }
+
     /** Cornice del colore indicato, o nessuna cornice se match e' null. */
     private void frame(int button, int name, Logic.Match match) {
         View view = findViewById(button);
@@ -111,10 +121,9 @@ public class MainActivity extends Activity {
         int text = match == Logic.Match.GREEN ? R.string.match_green
                 : match == Logic.Match.YELLOW ? R.string.match_yellow : R.string.match_red;
         float dp = getResources().getDisplayMetrics().density;
-        GradientDrawable border = new GradientDrawable();
-        border.setStroke(Math.round(6 * dp), getColor(color));
-        border.setCornerRadius(17 * dp); // 20 del pulsante meno mezza cornice
-        view.setForeground(border);
+        // Un filo bianco all'interno stacca il colore dal pulsante.
+        view.setForeground(new LayerDrawable(new Drawable[] {
+                ring(8 * dp, 20 * dp, Color.WHITE), ring(6 * dp, 20 * dp, getColor(color))}));
         view.setContentDescription(getString(text, getString(name)));
     }
 

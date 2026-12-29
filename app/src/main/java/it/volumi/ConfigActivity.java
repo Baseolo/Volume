@@ -52,32 +52,38 @@ public class ConfigActivity extends Activity {
         private final TextView note = new TextView(ConfigActivity.this);
         private final TextView[] labels = new TextView[Volumes.Channel.values().length];
         private final SeekBar[] bars = new SeekBar[labels.length];
+        private final Row[] rows = new Row[labels.length];
 
         Section(Volumes.Profile profile) {
             this.profile = profile;
             view.setOrientation(LinearLayout.VERTICAL);
 
-            vibration.setText(R.string.vibration);
-            vibration.setTextSize(18);
+            vibration.setTextSize(16);
+            // Disegno proprio: quello di alcuni telefoni non distingue acceso e spento.
+            vibration.setThumbTintList(null);
+            vibration.setTrackTintList(null);
+            vibration.setThumbDrawable(getDrawable(R.drawable.switch_thumb));
+            vibration.setTrackDrawable(getDrawable(R.drawable.switch_track));
+            vibration.setSwitchMinWidth(Math.round(60 * getResources().getDisplayMetrics().density));
             vibration.setChecked(volumes.vibration(profile));
-            view.addView(vibration);
+            vibration.setOnCheckedChangeListener((v, on) -> update());
             note.setTextSize(14);
             note.setText(R.string.vibration_note);
-            view.addView(note);
 
             for (Volumes.Channel c : Volumes.Channel.values()) {
                 TextView label = new TextView(ConfigActivity.this);
-                label.setTextSize(18);
-                label.setPadding(0, 32, 0, 0);
+                label.setTextSize(16);
                 SeekBar bar = new SeekBar(ConfigActivity.this);
                 bar.setMax(volumes.max(c));
-                bar.setPadding(48, 24, 48, 24);
+                bar.setPadding(36, 20, 36, 20);
                 bar.setProgress(volumes.savedLevel(profile, c));
                 labels[c.ordinal()] = label;
                 bars[c.ordinal()] = bar;
-                view.addView(label);
-                view.addView(bar);
+                rows[c.ordinal()] = new Row(ConfigActivity.this, c.icon, c.color, label, bar);
+                view.addView(rows[c.ordinal()]);
             }
+            view.addView(new Row(ConfigActivity.this, R.drawable.ic_vibration, R.color.vibration,
+                    vibration, note));
             update();
             for (Volumes.Channel c : Volumes.Channel.values()) {
                 SeekBar bar = bars[c.ordinal()];
@@ -104,9 +110,12 @@ public class ConfigActivity extends Activity {
                 labels[c.ordinal()].setText(
                         muted ? text + " " + getString(R.string.linked) : text);
                 bars[c.ordinal()].setEnabled(!muted);
+                rows[c.ordinal()].setDimmed(muted);
             }
             boolean phoneDecides = ringing && !Volumes.canVibrateWithRing();
-            vibration.setEnabled(!phoneDecides);
+            vibration.setText(vibration.isChecked()
+                    ? R.string.vibration_on : R.string.vibration_off);
+            vibration.setVisibility(phoneDecides ? View.GONE : View.VISIBLE);
             note.setVisibility(phoneDecides ? View.VISIBLE : View.GONE);
         }
 
