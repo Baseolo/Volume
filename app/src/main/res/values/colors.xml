@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="icon_bg">#263238</color>
+    <color name="match_green">#00E676</color>
+    <color name="match_yellow">#FFEB3B</color>
+    <color name="match_red">#FF5252</color>
+</resources>
